@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>YASIN FF কাস্টম টুর্নামেন্ট</title>
+<style>
+:root{--bg:#0a0a0c;--card:#15151b;--line:#30303a;--tx:#f5f5f7;--mut:#a4a4b1;--y:#ffc400;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Bengali",sans-serif;line-height:1.55}
+.wrap{max-width:820px;margin:auto;padding:0 15px}nav{position:sticky;top:0;z-index:5;background:#0a0a0cee;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:7px;overflow:auto;padding:10px 15px}nav a{white-space:nowrap;color:var(--mut);text-decoration:none;padding:7px 10px;border-radius:18px;font-size:14px}nav a:hover{background:var(--card);color:var(--tx)}
+.hero{text-align:center;padding:32px 0 20px}.tag{display:inline-block;border:1px solid var(--y);color:var(--y);border-radius:20px;padding:4px 13px;font-size:13px}h1{font-size:28px;margin:13px 0 7px}h1 span{color:var(--y)}h2{font-size:21px;margin:0 0 13px}h3{font-size:17px;margin:18px 0 7px}.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.chip{background:var(--card);border:1px solid var(--line);padding:8px 11px;border-radius:11px;font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 11px}section{padding:22px 0}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,#ffc400,#ff9800);color:#111;font-weight:750;font-size:15px;padding:12px 17px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.btn.full{width:100%}.btn.alt{background:transparent;border:1px solid var(--line);color:var(--tx)}.btn.danger{background:#4b1721;color:#ffdbe1;border:1px solid #9f354c}.btn.small{font-size:13px;padding:8px 11px}.field{margin:10px 0}.field label{display:block;color:var(--mut);font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;background:#0d0d11;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;font-size:15px}input:focus,textarea:focus,select:focus{outline:2px solid var(--y);border-color:transparent}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{background:#25200e;border-left:3px solid var(--y);padding:11px;border-radius:8px;color:#e7d9a7;font-size:13px}.muted{color:var(--mut)}.msg{display:none;margin-top:10px;padding:10px;border-radius:9px;font-size:14px}.msg.ok{display:block;background:#103326;color:#a7f3d0}.msg.err{display:block;background:#401b24;color:#fecdd3}.team{display:flex;justify-content:space-between;gap:10px;align-items:center}.status{font-size:12px;padding:3px 8px;border-radius:12px;background:#352b0d;color:#ffdf70}.status.good{background:#103326;color:#a7f3d0}.status.bad{background:#401b24;color:#fecdd3}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:center}th{color:var(--mut)}td:nth-child(2){text-align:left}.hidden{display:none!important}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.check{display:flex;gap:8px;align-items:flex-start;font-size:13px}.check input{width:auto;margin-top:5px}footer{text-align:center;border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:12px}@media(max-width:520px){.two{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#home">হোম</a><a href="#reg">রেজিস্ট্রেশন</a><a href="#teams">টিম</a><a href="#board">পয়েন্ট টেবিল</a><a href="#rules">নিয়ম</a><a href="#admin">অ্যাডমিন</a></div></nav>
+<main class="wrap">
+<section class="hero" id="home">
+<span class="tag">🏆 FREE FIRE CUSTOM ROOM</span>
+<h1><span id="title">YASIN FF কাস্টম টুর্নামেন্ট</span></h1>
+<div class="chips" id="chips"></div>
+<a class="btn" href="#reg">টিম রেজিস্ট্রেশন করুন →</a>
+</section>
+<section id="reg"><h2>টিম রেজিস্ট্রেশন</h2><div class="card">
+<div class="note" id="slotNote">রেজিস্ট্রেশন লোড হচ্ছে…</div>
+<div class="field"><label>টিমের নাম</label><input id="teamName" maxlength="35" placeholder="যেমন: TEAM YASIN"></div>
+<div class="field"><label>ক্যাপ্টেনের নাম</label><input id="captain" maxlength="35"></div>
+<div class="two">
+<div class="field"><label>ক্যাপ্টেনের UID</label><input id="uid1" inputmode="numeric" maxlength="12"></div>
+<div class="field"><label>প্লেয়ার ২ UID</label><input id="uid2" inputmode="numeric" maxlength="12"></div>
+<div class="field"><label>প্লেয়ার ৩ UID</label><input id="uid3" inputmode="numeric" maxlength="12"></div>
+<div class="field"><label>প্লেয়ার ৪ UID</label><input id="uid4" inputmode="numeric" maxlength="12"></div>
+</div>
+<div class="field"><label>WhatsApp / ফোন নম্বর</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX" maxlength="16"></div>
+<div id="paymentBox" class="note hidden"><b>এন্ট্রি ফি: ৳<span id="fee"></span></b><p>নির্দেশনা অনুযায়ী পেমেন্ট করুন।</p><div class="field"><label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="senderPhone" inputmode="tel"></div><div class="field"><label>Transaction ID</label><input id="trxId"></div></div>
+<label class="check"><input type="checkbox" id="agree"><span>আমি টুর্নামেন্টের নিয়ম পড়েছি ও মেনে চলব।</span></label>
+<button class="btn full" id="registerBtn">রেজিস্টার করুন →</button><div class="msg" id="regMsg"></div>
+</div></section>
+<section id="teams"><h2>অ্যাপ্রুভড টিম</h2><div id="teamList" class="muted">লোড হচ্ছে…</div></section>
+<section id="board"><h2>পয়েন্ট টেবিল</h2><div class="card tablewrap" id="boardTable">রেজাল্ট লোড হচ্ছে…</div><button class="btn alt small" id="copyBoard">পয়েন্ট টেবিল কপি করুন</button></section>
+<section id="rules"><h2>নিয়মাবলি</h2><div class="card"><ul id="rulesList" class="muted">
+<li>প্রতিটি টিমে ৪ জন প্লেয়ার থাকতে হবে।</li><li>সবার Free Fire UID সঠিক হতে হবে।</li><li>হ্যাক বা চিটিং করলে টিম বাতিল হবে।</li><li>রুম ID ও পাসওয়ার্ড অ্যাপ্রুভড টিমকে WhatsApp-এ জানানো হবে।</li><li>পয়েন্ট: পজিশন পয়েন্ট + প্রতি কিলে ১ পয়েন্ট।</li><li>আয়োজকের সিদ্ধান্ত চূড়ান্ত।</li></ul></div></section>
+<section id="admin"><h2>অ্যাডমিন প্যানেল</h2><div class="card">
+<div id="loginBox"><p class="muted">শুধু অনুমোদিত অ্যাডমিন লগইন করতে পারবেন।</p><div class="field"><label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username"></div><div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div><button class="btn full" id="loginBtn">লগইন</button><div class="msg" id="loginMsg"></div></div>
+<div id="adminPanel" class="hidden">
+<div class="team"><b>অ্যাডমিন হিসেবে লগইন হয়েছে</b><button class="btn alt small" id="logoutBtn">Logout</button></div>
+<h3>১. টুর্নামেন্ট সেটিংস</h3>
+<div class="field"><label>টুর্নামেন্টের নাম</label><input id="cfgName"></div>
+<div class="two"><div class="field"><label>তারিখ ও সময়</label><input id="cfgDate"></div><div class="field"><label>মোড</label><input id="cfgMode"></div></div>
+<div class="two"><div class="field"><label>প্রাইজ</label><input id="cfgPrize"></div><div class="field"><label>সর্বোচ্চ স্লট</label><input id="cfgSlots" type="number" min="1" max="48"></div></div>
+<div class="field"><label>WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801...)</label><input id="cfgWa"></div>
+<button class="btn alt small" id="saveConfig">সেটিংস সেভ</button><div class="msg" id="cfgMsg"></div>
+<h3>২. রুম তথ্য (শুধু অ্যাডমিন)</h3>
+<div class="two"><div class="field"><label>Room ID</label><input id="roomId"></div><div class="field"><label>Password</label><input id="roomPassword"></div></div>
+<div class="field"><label>ম্যাচের সময়</label><input id="roomTime"></div><button class="btn alt small" id="saveRoom">রুম তথ্য সেভ</button><div class="msg" id="roomMsg"></div>
+<h3>৩. রেজিস্ট্রেশন অনুমোদন</h3><div id="registrationList" class="muted">লোড হচ্ছে…</div>
+<h3>৪. ম্যাচের রেজাল্ট</h3><div class="field"><label>ম্যাচ নম্বর</label><select id="matchNo"><option value="1">ম্যাচ ১</option><option value="2">ম্যাচ ২</option><option value="3">ম্যাচ ৩</option><option value="4">ম্যাচ ৪</option><option value="5">ম্যাচ ৫</option><option value="6">ম্যাচ ৬</option></select></div>
+<div id="resultInputs"></div><button class="btn full" id="saveResult">রেজাল্ট সেভ করুন</button><div class="msg" id="resultMsg"></div>
+</div></div></section>
+</main>
+<footer>© 2026 · এটি স্বাধীন কমিউনিটি টুর্নামেন্ট ম্যানেজার; Garena-এর সঙ্গে অনুমোদিত সম্পর্ক নেই।</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDT7nj01IpMnaP4FVMfiuhl5yW9W2Hs-Cw",
+  authDomain: "yasin-freefire-tournamen.firebaseapp.com",
+  projectId: "yasin-freefire-tournamen",
+  storageBucket: "yasin-freefire-tournamen.firebasestorage.app",
+  messagingSenderId: "15891115657",
+  appId: "1:15891115657:web:d77e1eb3568f8fb034a058"
+};
+const ADMIN_UID = "otVVLFTn5ja7GnUa5wO2Vfz9QqE3";
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const DEFAULT={name:"YASIN FF কাস্টম টুর্নামেন্ট",date:"শনিবার, রাত ৯:০০",mode:"Squad (৪ জন)",prize:"৳৫০০ + গিফট",slots:12,fee:0,wa:"8801794159829",matches:6,killPoint:1,points:[12,9,8,7,6,5,4,3,2,1,0,0]};
+let config={...DEFAULT}, approved=[], results={}, room={};
+function msg(id,text,ok=false){const e=$(id);e.textContent=text;e.className="msg "+(ok?"ok":"err");}
+function bn(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function phoneOK(s){return /^[+\d][\d\s-]{8,15}$/.test(s);}
+function isAdmin(){return !!auth.currentUser&&auth.currentUser.uid===ADMIN_UID;}
+async function loadPublic(){
+ try{
+  const c=await getDoc(doc(db,"settings","public")); if(c.exists())config={...DEFAULT,...c.data()};
+  const t=await getDocs(collection(db,"publicTeams")); approved=t.docs.map(d=>({id:d.id,...d.data()}));
+  const r=await getDocs(collection(db,"results")); results={};r.forEach(d=>results[d.id]=d.data());
+  renderPublic();
+ }catch(e){$("slotNote").textContent="ডেটা লোড হয়নি। ইন্টারনেট ও Firestore Rules পরীক্ষা করুন।";console.error(e);}
+}
+function renderPublic(){
+ $("title").textContent=config.name;
+ $("chips").innerHTML=[["📅",config.date],["🎮",config.mode],["🏅",config.prize],["💰",config.fee?"এন্ট্রি ৳"+bn(config.fee):"এন্ট্রি ফ্রি"],["👥","টিম "+bn(approved.length)+"/"+bn(config.slots)]].map(x=>`<span class="chip">${x[0]} ${esc(x[1])}</span>`).join("");
+ $("slotNote").textContent=approved.length>=config.slots?"সব স্লট পূর্ণ।":"স্লট বাকি: "+bn(Math.max(0,config.slots-approved.length))+"টি। অ্যাডমিন অনুমোদনের পর টিম নিশ্চিত হবে।";
+ $("teamList").innerHTML=approved.length?approved.map((t,i)=>`<div class="card"><b>${bn(i+1)}. ${esc(t.name)}</b><div class="muted">ক্যাপ্টেন: ${esc(t.captain||"")}</div></div>`).join(""):'এখনো কোনো টিম অনুমোদিত হয়নি।';
+ renderBoard();
+}
+function calculate(){
+ return approved.map(t=>{let pts=0,k=0,b=0,played=0;
+  Object.values(results).forEach(r=>{const x=r.scores?.[t.id];if(x){const p=Number(x.position)||0,kk=Number(x.kills)||0;played++;pts+=(p>0?(config.points[p-1]||0):0)+kk*(config.killPoint||1);k+=kk;if(p===1)b++;}});
+  return {t,pts,k,b,played};
+ }).sort((a,b)=>b.pts-a.pts||b.k-a.k||b.b-a.b);
+}
+function renderBoard(){const s=calculate();$("boardTable").innerHTML=s.length?`<table><thead><tr><th>#</th><th>টিম</th><th>ম্যাচ</th><th>Booyah</th><th>কিল</th><th>পয়েন্ট</th></tr></thead><tbody>${s.map((x,i)=>`<tr><td>${bn(i+1)}</td><td>${esc(x.t.name)}</td><td>${bn(x.played)}</td><td>${bn(x.b)}</td><td>${bn(x.k)}</td><td><b>${bn(x.pts)}</b></td></tr>`).join("")}</tbody></table>`:'রেজাল্ট এলে এখানে দেখা যাবে।';}
+$("registerBtn").onclick=async()=>{
+ const name=$("teamName").value.trim(),captain=$("captain").value.trim(),uids=[1,2,3,4].map(i=>$("uid"+i).value.trim()),phone=$("phone").value.trim();
+ if(!name||!captain)return msg("regMsg","টিমের নাম ও ক্যাপ্টেনের নাম লিখুন।");
+ if(uids.some(u=>!/^\d{8,12}$/.test(u))||new Set(uids).size!==4)return msg("regMsg","চারটি আলাদা ও সঠিক ৮-১২ সংখ্যার UID দিন।");
+ if(!phoneOK(phone))return msg("regMsg","সঠিক ফোন নম্বর দিন।");
+ if(!$("agree").checked)return msg("regMsg","নিয়মে সম্মতি দিন।");
+ if(approved.length>=config.slots)return msg("regMsg","সব স্লট পূর্ণ।");
+ try{
+  const data={name,captain,uids,phone,senderPhone:"",trxId:"",status:"pending",createdAt:serverTimestamp()};
+  await addDoc(collection(db,"registrations"),data);
+  msg("regMsg","রেজিস্ট্রেশন জমা হয়েছে। অ্যাডমিন যাচাই করে অনুমোদন করবেন।",true);
+  ["teamName","captain","uid1","uid2","uid3","uid4","phone"].forEach(id=>$(id).value="");$("agree").checked=false;
+ }catch(e){console.error(e);msg("regMsg","রেজিস্ট্রেশন জমা হয়নি। পরে আবার চেষ্টা করুন।");}
+};
+$("copyBoard").onclick=async()=>{const text="🏆 "+config.name+"\n"+calculate().map((x,i)=>(i+1)+". "+x.t.name+" — "+x.pts+" পয়েন্ট").join("\n");try{await navigator.clipboard.writeText(text);$("copyBoard").textContent="কপি হয়েছে";}catch{$("boardTable").insertAdjacentHTML("beforeend",`<textarea readonly>${esc(text)}</textarea>`);}};
+$("loginBtn").onclick=async()=>{try{const cred=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);if(cred.user.uid!==ADMIN_UID){await signOut(auth);msg("loginMsg","এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।");}}catch(e){msg("loginMsg","লগইন হয়নি। Email ও Password পরীক্ষা করুন।");}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ const admin=!!user&&user.uid===ADMIN_UID;
+ $("loginBox").classList.toggle("hidden",admin);$("adminPanel").classList.toggle("hidden",!admin);
+ if(admin)await loadAdmin();
+});
+async function loadAdmin(){
+ try{
+  const c=await getDoc(doc(db,"settings","public"));if(c.exists()){const x=c.data();$("cfgName").value=x.name||"";$("cfgDate").value=x.date||"";$("cfgMode").value=x.mode||"";$("cfgPrize").value=x.prize||"";$("cfgSlots").value=x.slots||12;$("cfgWa").value=x.wa||"";}
+  const rm=await getDoc(doc(db,"settings","private"));if(rm.exists()){room=rm.data();$("roomId").value=room.id||"";$("roomPassword").value=room.password||"";$("roomTime").value=room.time||"";}
+  await loadRegistrations();await makeResultInputs();
+ }catch(e){console.error(e);msg("loginMsg","অ্যাডমিন ডেটা লোড হয়নি। Security Rules পরীক্ষা করুন।");}
+}
+async function loadRegistrations(){
+ const snap=await getDocs(query(collection(db,"registrations"),orderBy("createdAt","desc")));
+ $("registrationList").innerHTML=snap.empty?"কোনো রেজিস্ট্রেশন নেই।":snap.docs.map(d=>{const t=d.data();return `<div class="card"><div class="team"><b>${esc(t.name)}</b><span class="status ${t.status==="accepted"?"good":t.status==="rejected"?"bad":""}">${t.status==="accepted"?"অনুমোদিত":t.status==="rejected"?"বাতিল":"অপেক্ষমাণ"}</span></div><div class="muted">ক্যাপ্টেন: ${esc(t.captain)} · ${esc(t.phone)}<br>UID: ${t.uids.map(esc).join(", ")}</div><div class="actions"><button class="btn small" data-approve="${d.id}">Approve</button><button class="btn alt small" data-reject="${d.id}">Reject</button><button class="btn danger small" data-delete="${d.id}">Delete</button><button class="btn alt small" data-wa="${d.id}" data-phone="${esc(t.phone)}" data-name="${esc(t.name)}">WhatsApp</button></div></div>`;}).join("");
+ $("registrationList").querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>setStatus(b.dataset.approve,"accepted"));
+ $("registrationList").querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>setStatus(b.dataset.reject,"rejected"));
+ $("registrationList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRegistration(b.dataset.delete));
+ $("registrationList").querySelectorAll("[data-wa]").forEach(b=>b.onclick=()=>{let text="আপনার টিম "+b.dataset.name+" এর রেজিস্ট্রেশন আপডেট: "+(room.id?"Room ID: "+room.id+"\nPassword: "+(room.password||"-")+"\nসময়: "+(room.time||config.date):"অ্যাডমিনের সঙ্গে যোগাযোগ করুন");window.open("https://wa.me/"+b.dataset.phone.replace(/\D/g,"")+"?text="+encodeURIComponent(text),"_blank");});
+}
+async function setStatus(id,status){
+ try{const ref=doc(db,"registrations",id),s=await getDoc(ref);if(!s.exists())return;
+  await updateDoc(ref,{status});
+  const t=s.data();
+  if(status==="accepted")await setDoc(doc(db,"publicTeams",id),{name:t.name,captain:t.captain,approvedAt:serverTimestamp()});
+  else await deleteDoc(doc(db,"publicTeams",id));
+  await loadAdmin();await loadPublic();
+ }catch(e){console.error(e);alert("পরিবর্তন করা যায়নি।");}
+}
+async function deleteRegistration(id){if(!confirm("এই রেজিস্ট্রেশন মুছবেন?"))return;try{await deleteDoc(doc(db,"registrations",id));await deleteDoc(doc(db,"publicTeams",id));await loadAdmin();await loadPublic();}catch(e){alert("মুছতে সমস্যা হয়েছে।");}}
+$("saveConfig").onclick=async()=>{try{const x={...config,name:$("cfgName").value.trim(),date:$("cfgDate").value.trim(),mode:$("cfgMode").value.trim(),prize:$("cfgPrize").value.trim(),slots:Math.max(1,Math.min(48,Number($("cfgSlots").value)||12)),wa:$("cfgWa").value.trim()};await setDoc(doc(db,"settings","public"),x);config=x;renderPublic();msg("cfgMsg","সেটিংস সেভ হয়েছে।",true);}catch(e){msg("cfgMsg","সেটিংস সেভ হয়নি।");}};
+$("saveRoom").onclick=async()=>{try{room={id:$("roomId").value.trim(),password:$("roomPassword").value.trim(),time:$("roomTime").value.trim()};await setDoc(doc(db,"settings","private"),room);msg("roomMsg","রুম তথ্য নিরাপদে সেভ হয়েছে।",true);}catch(e){msg("roomMsg","রুম তথ্য সেভ হয়নি।");}};
+async function makeResultInputs(){
+ const snap=await getDocs(collection(db,"publicTeams"));const teams=snap.docs.map(d=>({id:d.id,...d.data()}));
+ const old=results[$("matchNo").value]?.scores||{};
+ $("resultInputs").innerHTML=teams.length?teams.map(t=>`<div class="two"><div class="field"><label>${esc(t.name)} · পজিশন</label><input data-team="${t.id}" data-field="position" type="number" min="1" max="${config.slots}" value="${old[t.id]?.position||""}" placeholder="১-${config.slots}"></div><div class="field"><label>কিল</label><input data-team="${t.id}" data-field="kills" type="number" min="0" value="${old[t.id]?.kills??""}" placeholder="০"></div></div>`).join(""):"আগে টিম Approve করুন।";
+}
+$("matchNo").onchange=makeResultInputs;
+$("saveResult").onclick=async()=>{
+ const inputs=[...$("resultInputs").querySelectorAll("input")],scores={},positions=new Set();
+ for(const i of inputs){const id=i.dataset.team,f=i.dataset.field;scores[id]=scores[id]||{};if(i.value!=="")scores[id][f]=Number(i.value);}
+ for(const id of Object.keys(scores)){const p=scores[id].position,k=scores[id].kills;if(p!==undefined&&(p<1||p>config.slots||positions.has(p)))return msg("resultMsg","পজিশন ১ থেকে "+config.slots+" এর মধ্যে এবং আলাদা হতে হবে।");if(p!==undefined)positions.add(p);if(k!==undefined&&k<0)return msg("resultMsg","কিল ০ বা তার বেশি দিন।");}
+ try{const match=$("matchNo").value;await setDoc(doc(db,"results",match),{scores,updatedAt:serverTimestamp()});results[match]={scores};renderBoard();msg("resultMsg","ম্যাচের রেজাল্ট সেভ হয়েছে।",true);}catch(e){msg("resultMsg","রেজাল্ট সেভ হয়নি।");}
+};
+loadPublic();
+</script>
+</body></html>
